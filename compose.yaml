@@ -1,0 +1,44 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pg-docker:18.7
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_BIND_ADDR:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-postgres}"
+      POSTGRES_DB: "${POSTGRES_DB:-postgres}"
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256"
+      TZ: "${TZ:-UTC}"
+    secrets:
+      - postgres_password
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - pg_local
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+secrets:
+  postgres_password:
+    file: "${POSTGRES_PASSWORD_SECRET_PATH:-./secrets/postgres_password}"
+
+volumes:
+  pgdata:
+
+networks:
+  pg_local:
+    name: "${POSTGRES_NETWORK:-pg-local-net}"
+    driver: bridge

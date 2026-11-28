@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./.agents/scripts/docker-safety-gate.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

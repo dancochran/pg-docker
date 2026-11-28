@@ -1,0 +1,47 @@
+# Keep Git metadata and editor/OS files out of the image build context
+.git
+.gitignore
+.gitattributes
+.DS_Store
+Thumbs.db
+
+# Keep AI agent harness files and documentation out of the image
+.agents
+.claude
+skills
+docs
+AGENTS.md
+CLAUDE.md
+README.md
+PLAN.md
+IMPL.md
+Makefile
+*.md
+bootstrap.sh
+
+# Keep secrets, local environment files, and local data/backups out of the image
+.env
+.env.*
+secrets
+*.pem
+*.key
+*credentials*.json
+backups
+data
+volumes
+*.sql
+*.sql.gz
+*.dump
+*.tar
+*.tar.gz
+*.tgz
+*.zst
+*.bak
+*.log
+tmp
+
+# Keep compose files out of the build context unless explicitly needed
+compose*.yaml
+compose*.yml
+docker-compose*.yaml
+docker-compose*.yml
