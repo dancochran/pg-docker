@@ -6,8 +6,15 @@
 *.key
 *.crt
 *.p12
-*secret*
 secrets/
+*.secret
+*.secrets
+.secrets
+*secret*.json
+*secret*.yaml
+*secret*.yml
+*secret*.env
+*secret*.txt
 *credentials*.json
 !config/*.example
 !*.example

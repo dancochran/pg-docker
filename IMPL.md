@@ -58,3 +58,10 @@
 - **Syft SBOM (`syft pg-docker:18.7`)**:
   - 152 total packages (`148` Debian packages + `4` Go modules), including `postgresql-18`, `postgresql-18-jit`, and `postgresql-client-18` at `18.7-1.pgdg13+5`.
 
+---
+
+## 2026-11-28 — `.gitignore` Refinement for Secret Patterns
+
+- **Issue**: The overly broad `*secret*` glob in `.gitignore` was silently ignoring `scripts/init-secrets.sh` and `docs/adr/0003-secrets-and-local-connectivity.md`, causing `scripts/init-secrets.sh` to be missing when cloning the repo on another machine.
+- **Fix**: Replaced `*secret*` with targeted secret-file patterns (`secrets/`, `*.secret`, `*.secrets`, `.secrets`, `*secret*.json`, `*secret*.yaml`, `*secret*.yml`, `*secret*.env`, `*secret*.txt`) while keeping `.example` negations intact. Verified via `git status --ignored` and `git check-ignore` that both files are now unignored while `secrets/postgres_password` and other secret artifacts remain ignored.
+
